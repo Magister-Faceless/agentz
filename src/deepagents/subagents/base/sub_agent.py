@@ -1,5 +1,5 @@
-from deepagents.prompts import TASK_TOOL_DESCRIPTION
-from deepagents.state import DeepAgentState
+from ...utils.prompts import TASK_TOOL_DESCRIPTION
+from ...agent.state import DeepAgentState
 from langgraph.prebuilt import create_react_agent
 from langchain_core.tools import BaseTool
 from typing_extensions import TypedDict

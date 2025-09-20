@@ -168,7 +168,7 @@ agent = create_deep_agent(
 
 ### `model` (Optional)
 
-By default, `deepagents` uses `"claude-sonnet-4-20250514"`. You can customize this by passing any [LangChain model object](https://python.langchain.com/docs/integrations/chat/).
+By default, `deepagents` now uses OpenRouter via `ChatOpenAI` with the model `alibaba/tongyi-deepresearch-30b-a3b`. You can customize this by passing any [LangChain chat model object](https://python.langchain.com/docs/integrations/chat/) or configuration dict.
 
 ### `builtin_tools` (Optional)
 
@@ -225,7 +225,7 @@ critique_sub_agent = {
 agent = create_deep_agent(
     tools=[internet_search],
     instructions="You are an expert researcher...",
-    model="claude-sonnet-4-20250514",  # default for main agent and other sub-agents
+    model="alibaba/tongyi-deepresearch-30b-a3b",  # default for main agent and other sub-agents
     subagents=[critique_sub_agent],
 )
 ```
@@ -452,6 +452,44 @@ build_agent = create_configurable_agent(
 You can now use `build_agent` in your `langgraph.json` and deploy it with `langgraph dev`
 
 For async tools, you can use `from deepagents import async_create_configurable_agent`
+
+
+## Model configuration (OpenRouter)
+
+By default, `deepagents` uses OpenRouter via the OpenAI-compatible SDK and `langchain-openai`'s `ChatOpenAI` wrapper with the model `alibaba/tongyi-deepresearch-30b-a3b`.
+
+Environment variables:
+
+- `OPENAI_API_KEY`: Your OpenRouter API key.
+- `OPENAI_BASE_URL` (optional): Override the base URL. Defaults to `https://openrouter.ai/api/v1`.
+
+Example (Windows PowerShell):
+
+```powershell
+$env:OPENAI_API_KEY = "<OPENROUTER_API_KEY>"
+# Optional if you want to be explicit
+$env:OPENAI_BASE_URL = "https://openrouter.ai/api/v1"
+```
+
+Override the model at runtime:
+
+```python
+from deepagents import create_deep_agent
+from langchain_openai import ChatOpenAI
+
+custom_model = ChatOpenAI(
+    model="openai/gpt-4o",  # any OpenRouter-supported model id
+    temperature=0,
+)
+
+agent = create_deep_agent(
+    tools=[...],
+    instructions="...",
+    model=custom_model,
+)
+```
+
+Per-subagent overrides are also supported via the `model` key in each subagent definition (either pass a model instance or a dict compatible with `init_chat_model`).
 
 
 ## Roadmap

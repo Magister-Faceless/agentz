@@ -1,4 +1,6 @@
 import os
+from dotenv import load_dotenv
+load_dotenv()  # Load environment variables from .env file
 from typing import Literal
 
 from tavily import TavilyClient
@@ -165,3 +167,26 @@ agent = create_deep_agent(
     research_instructions,
     subagents=[critique_sub_agent, research_sub_agent],
 ).with_config({"recursion_limit": 1000})
+
+if __name__ == "__main__":
+    print("Research Agent is ready!")
+    print("Enter your research question (or 'quit' to exit):")
+    while True:
+        question = input("> ").strip()
+        if question.lower() in ('quit', 'exit', 'q'):
+            break
+            
+        print("\nResearching... (this may take a few minutes)")
+        result = agent.invoke({
+            "messages": [{
+                "role": "user", 
+                "content": question
+            }]
+        })
+        
+        # Print the final response
+        final_response = result["messages"][-1].content
+        print("\n--- RESEARCH RESULTS ---")
+        print(final_response)
+        print("\n--- END OF RESULTS ---\n")
+        print("Enter another question or 'quit' to exit:")

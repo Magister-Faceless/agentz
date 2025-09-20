@@ -4,14 +4,14 @@ from langchain_core.messages import ToolMessage
 from typing import Annotated, Union
 from langgraph.prebuilt import InjectedState
 
-from deepagents.prompts import (
+from ..utils.prompts import (
     WRITE_TODOS_TOOL_DESCRIPTION,
     LIST_FILES_TOOL_DESCRIPTION,
     READ_FILE_TOOL_DESCRIPTION,
     WRITE_FILE_TOOL_DESCRIPTION,
     EDIT_FILE_TOOL_DESCRIPTION,
 )
-from deepagents.state import Todo, DeepAgentState
+from ..agent.state import Todo, DeepAgentState
 
 
 @tool(description=WRITE_TODOS_TOOL_DESCRIPTION)
