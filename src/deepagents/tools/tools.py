@@ -1,4 +1,4 @@
-from langchain_core.tools import tool, InjectedToolCallId
+from langchain_core.tools import tool
 from langgraph.types import Command
 from langchain_core.messages import ToolMessage
 from typing import Annotated, Union
@@ -16,7 +16,7 @@ from ..agent.state import Todo, DeepAgentState
 
 @tool(description=WRITE_TODOS_TOOL_DESCRIPTION)
 def write_todos(
-    todos: list[Todo], tool_call_id: Annotated[str, InjectedToolCallId]
+    todos: list[Todo], tool_call_id: Annotated[str, str]
 ) -> Command:
     return Command(
         update={
@@ -84,7 +84,7 @@ def write_file(
     file_path: str,
     content: str,
     state: Annotated[DeepAgentState, InjectedState],
-    tool_call_id: Annotated[str, InjectedToolCallId],
+    tool_call_id: Annotated[str, str],
 ) -> Command:
     files = state.get("files", {})
     files[file_path] = content
@@ -104,7 +104,7 @@ def edit_file(
     old_string: str,
     new_string: str,
     state: Annotated[DeepAgentState, InjectedState],
-    tool_call_id: Annotated[str, InjectedToolCallId],
+    tool_call_id: Annotated[str, str],
     replace_all: bool = False,
 ) -> Union[Command, str]:
     """Write to a file."""

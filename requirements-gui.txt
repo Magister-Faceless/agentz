@@ -1,0 +1,44 @@
+# Agentz GUI Dependencies (PyQt6 Frontend)
+# Locked versions for compatibility and stability
+
+# Core PyQt6 framework - Stable versions
+PyQt6==6.9.1
+PyQt6-sip==13.10.2
+PyQt6-Qt6==6.9.2
+
+# Additional Qt components - Compatible versions
+PyQt6-Charts==6.9.0
+PyQt6-Charts-Qt6==6.9.2
+PyQt6-NetworkAuth==6.9.0
+PyQt6-NetworkAuth-Qt6==6.9.2
+PyQt6-WebEngine==6.9.0
+PyQt6-WebEngine-Qt6==6.9.2
+
+# Syntax highlighting and code editing - Working versions
+pygments==2.19.2
+
+# Markdown rendering - Stable versions
+markdown==3.9
+markdown2==2.5.4
+
+# Icons and styling - Compatible versions
+qtawesome==1.4.0
+qt-material==2.17
+
+# Additional GUI utilities - Stable versions
+qtpy==2.4.3
+qtconsole==5.7.0
+
+# PDF and document viewing - Latest stable
+PyMuPDF==1.26.4
+
+# Image processing for GUI - Current stable
+Pillow==11.3.0
+
+# Async support for GUI - Working version
+qasync==0.28.0
+
+# Additional dependencies for Qt console
+jupyter-core==5.8.1
+jupyter-client==8.6.3
+ipykernel==6.30.1

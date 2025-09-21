@@ -1,0 +1,44 @@
+# Agentz Backend Dependencies (DeepAgents Framework)
+# Locked versions for compatibility and stability
+
+# Core LangGraph and LangChain - Compatible versions
+langgraph==0.2.76
+langchain==0.3.27
+langchain-core==0.3.76
+langchain-openai==0.3.31
+langchain-text-splitters==0.3.11
+python-dotenv==1.1.1
+typing-extensions==4.14.1
+requests==2.32.5
+
+# Research and Web Tools - Stable versions
+tavily-python==0.7.11
+arxiv==2.2.0
+scholarly==1.7.11
+beautifulsoup4==4.13.4
+selenium==4.35.0
+
+# Data Processing and Analysis - Compatible versions
+pandas==2.3.2
+numpy==2.3.2
+matplotlib==3.10.6
+seaborn==0.13.2
+plotly==6.3.0
+
+# Document Processing - Stable versions
+python-docx==1.2.0
+reportlab==4.4.4
+PyPDF2==3.0.1
+openpyxl==3.1.5
+
+# Utilities - Current stable versions
+pyyaml==6.0.2
+colorama==0.4.6
+tqdm==4.67.1
+aiofiles==24.1.0
+
+# Additional dependencies for deepagents compatibility
+openai==1.99.9
+tiktoken==0.11.0
+pydantic==2.11.7
+tenacity==8.5.0

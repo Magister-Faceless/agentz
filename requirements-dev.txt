@@ -1,0 +1,42 @@
+# Agentz Development Dependencies
+# Locked versions for development tools
+
+# Testing framework
+pytest==8.3.4
+pytest-cov==6.0.0
+pytest-asyncio==0.25.0
+pytest-qt==4.4.0
+
+# Code formatting and linting
+black==24.10.0
+isort==5.13.2
+flake8==7.1.1
+autopep8==2.3.1
+
+# Type checking
+mypy==1.13.0
+types-requests==2.32.0.20241016
+types-PyYAML==6.0.12.20240917
+
+# Documentation
+sphinx==8.2.3
+sphinx-rtd-theme==3.0.2
+myst-parser==4.0.0
+
+# Development utilities
+pre-commit==4.0.1
+tox==4.23.2
+coverage==7.6.7
+
+# Debugging and profiling
+pdb-attach==3.2.0
+memory-profiler==0.61.0
+line-profiler==4.2.0
+
+# Build and packaging
+build==1.2.2
+twine==6.0.1
+wheel==0.45.1
+
+# Environment management
+python-decouple==3.8

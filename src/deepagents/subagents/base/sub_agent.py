@@ -3,7 +3,7 @@ from ...agent.state import DeepAgentState
 from langgraph.prebuilt import create_react_agent
 from langchain_core.tools import BaseTool
 from typing_extensions import TypedDict
-from langchain_core.tools import tool, InjectedToolCallId
+from langchain_core.tools import tool
 from langchain_core.messages import ToolMessage
 from langchain_core.language_models import LanguageModelLike
 from langchain.chat_models import init_chat_model
@@ -107,7 +107,7 @@ def _create_task_tool(
         description: str,
         subagent_type: str,
         state: Annotated[DeepAgentState, InjectedState],
-        tool_call_id: Annotated[str, InjectedToolCallId],
+        tool_call_id: Annotated[str, str],
     ):
         if subagent_type not in agents:
             return f"Error: invoked agent of type {subagent_type}, the only allowed types are {[f'`{k}`' for k in agents]}"
@@ -148,7 +148,7 @@ def _create_sync_task_tool(
         description: str,
         subagent_type: str,
         state: Annotated[DeepAgentState, InjectedState],
-        tool_call_id: Annotated[str, InjectedToolCallId],
+        tool_call_id: Annotated[str, str],
     ):
         if subagent_type not in agents:
             return f"Error: invoked agent of type {subagent_type}, the only allowed types are {[f'`{k}`' for k in agents]}"
