@@ -43,7 +43,6 @@ def _get_agents(
             prompt=instructions,
             tools=tools,
             checkpointer=False,
-            post_model_hook=post_model_hook,
             state_schema=state_schema,
         )
     }
@@ -78,7 +77,6 @@ def _get_agents(
             tools=_tools,
             state_schema=state_schema,
             checkpointer=False,
-            post_model_hook=post_model_hook,
         )
     return agents
 

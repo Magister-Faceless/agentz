@@ -94,15 +94,22 @@ def _agent_builder(
         passed_in_tools = list(tools)
     all_tools = built_in_tools + passed_in_tools + [task_tool]
 
-    return create_react_agent(
-        model,
-        prompt=prompt,
-        tools=all_tools,
-        state_schema=state_schema,
-        post_model_hook=selected_post_model_hook,
-        config_schema=config_schema,
-        checkpointer=checkpointer,
-    )
+    # Create the agent with only supported parameters
+    agent_kwargs = {
+        "model": model,
+        "tools": all_tools,
+        "state_schema": state_schema,
+        "checkpointer": checkpointer,
+    }
+    
+    # Only add config_schema if it's not None
+    if config_schema is not None:
+        agent_kwargs["config_schema"] = config_schema
+    
+    # Add prompt parameter (LangGraph expects this)
+    agent_kwargs["prompt"] = prompt
+    
+    return create_react_agent(**agent_kwargs)
 
 
 def create_deep_agent(
